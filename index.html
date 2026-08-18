@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #0a0a0f;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .bg {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: 0;
+        }
+        .bg .orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.25;
+        }
+        .bg .orb1 { width: 400px; height: 400px; background: #ff6d00; top: -100px; left: -100px; animation: drift 14s ease-in-out infinite alternate; }
+        .bg .orb2 { width: 300px; height: 300px; background: #ff3d00; bottom: -80px; right: -80px; animation: drift 11s ease-in-out infinite alternate-reverse; }
+        @keyframes drift {
+            0%   { transform: translate(0,0) scale(1); }
+            50%  { transform: translate(25px,-15px) scale(1.08); }
+            100% { transform: translate(-15px,25px) scale(0.95); }
+        }
+
+        .grid-bg {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: 0;
+            background-image:
+                linear-gradient rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .wrapper {
+            position: relative; z-index: 1;
+            width: 100%; max-width: 550px; padding: 20px;
+        }
+
+        .main-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px; padding: 40px 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+
+        .title {
+            text-align: center; font-size: 2rem; font-weight: 900;
+            background: linear-gradient(135deg, #ff6d00, #ff3d00);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .steps { margin-bottom: 30px; }
+        .step {
+            display: flex; gap: 14px; align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            width: 32px; height: 32px; border-radius: 10px;
+            background: rgba(255,109,0,0.15); color: #ff6d00;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+        }
+        .step-text {
+            font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.6;
+        }
+        .step-text code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255,255,255,0.08);
+            padding: 2px 8px; border-radius: 6px;
+            font-size: 0.82rem; color: #ffab40;
+        }
+
+        .divider {
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,109,0,0.3), transparent);
+            margin-bottom: 25px;
+        }
+
+        .password-label {
+            text-align: center; font-size: 0.8rem;
+            color: rgba(255,255,255,0.35); margin-bottom: 12px;
+            text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600;
+        }
+
+        .input-wrap { margin-bottom: 15px; }
+        .pass-input {
+            width: 100%; padding: 17px 22px; font-size: 1.1rem;
+            font-family: 'Inter', sans-serif; text-align: center;
+            background: rgba(255,255,255,0.06);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 16px; color: #fff; outline: none;
+            transition: all 0.3s ease;
+        }
+        .pass-input::placeholder { color: rgba(255,255,255,0.2); }
+        .pass-input:focus {
+            border-color: #ff6d00;
+            box-shadow: 0 0 30px rgba(255,109,0,0.12);
+        }
+        .pass-input.correct { border-color: #69f0ae; box-shadow: 0 0 30px rgba(105,240,174,0.2); }
+        .pass-input.wrong { border-color: #ff5252; box-shadow: 0 0 30px rgba(255,82,82,0.2); animation: shake 0.5s ease; }
+        @keyframes shake {
+            0%,100%{transform:translateX(0)} 15%{transform:translateX(-10px)}
+            30%{transform:translateX(10px)} 45%{transform:translateX(-7px)}
+            60%{transform:translateX(7px)} 75%{transform:translateX(-3px)} 90%{transform:translateX(3px)}
+        }
+
+        .submit-btn {
+            width: 100%; padding: 17px; font-size: 1rem;
+            font-family: 'Inter', sans-serif; font-weight: 700;
+            background: linear-gradient(135deg, #ff6d00, #ff3d00);
+            border: none; border-radius: 16px; color: #fff;
+            cursor: pointer; transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 2px;
+            position: relative; overflow: hidden;
+        }
+        .submit-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        .submit-btn:hover::before { left: 100%; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,109,0,0.25); }
+
+        .feedback {
+            margin-top: 15px; padding: 13px 18px; border-radius: 14px;
+            font-weight: 600; text-align: center; display: none; font-size: 0.9rem;
+        }
+        .feedback.correct { display: block; background: rgba(105,240,174,0.1); color: #69f0ae; border: 1px solid rgba(105,240,174,0.2); }
+        .feedback.wrong { display: block; background: rgba(255,82,82,0.1); color: #ff8a80; border: 1px solid rgba(255,82,82,0.2); }
+
+        @media (max-width: 600px) {
+            .main-card { padding: 25px 15px; border-radius: 20px; }
+            .title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+    </div>
+    <div class="grid-bg"></div>
+
+    <div class="wrapper">
+        <div class="main-card">
+            <div class="title">Задание</div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">Открой <code>cmd</code> и создай папку на рабочем столе</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">Зайди в эту папку</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">Покажи создателю на демке что получилось</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">Создатель даст тебе <b style="color:#ffab40;">пароль</b> — введи его ниже</div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="password-label">Введи пароль</div>
+            <div class="input-wrap">
+                <input type="text" class="pass-input" id="passInput" placeholder="Пароль..." autocomplete="off" spellcheck="false">
+            </div>
+            <button class="submit-btn" onclick="checkPass()">Ввести</button>
+            <div class="feedback" id="feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        const NEXT_REDIRECT_URL = "https://kirillminecraft893-jpg.github.io/pass/";
+        const PASSWORD = "роутер";
+
+        function checkPass() {
+            const input = document.getElementById('passInput');
+            const val = input.value.trim().toLowerCase();
+            const fb = document.getElementById('feedback');
+
+            if (!val) {
+                input.classList.add('wrong');
+                setTimeout(() => input.classList.remove('wrong'), 500);
+                return;
+            }
+
+            if (val === PASSWORD) {
+                input.classList.add('correct');
+                fb.className = 'feedback correct';
+                fb.textContent = 'Добро пожаловать!';
+                setTimeout(() => { window.location.href = NEXT_REDIRECT_URL; }, 1200);
+            } else {
+                input.classList.add('wrong');
+                setTimeout(() => input.classList.remove('wrong'), 500);
+                fb.className = 'feedback wrong';
+                fb.textContent = 'Неверный пароль.';
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Enter') checkPass(); });
+    </script>
+</body>
+</html>
